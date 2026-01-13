@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEMA EGITAO</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #0b0b0b;
+  font-family: Arial, sans-serif;
+  color: #fff;
+}
+
+/* HEADER */
+header {
+  background: #111;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #222;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* SEARCH */
+.search-box {
+  position: relative;
+}
+
+.search-box input {
+  background: #000;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 8px 35px 8px 12px;
+  border-radius: 20px;
+  width: 180px;
+  outline: none;
+}
+
+.search-box span {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+}
+
+/* GRID */
+.container {
+  max-width: 1300px;
+  margin: auto;
+  padding: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  cursor: pointer;
+  transition: transform .3s;
+}
+
+.card:hover { transform: scale(1.05); }
+
+.card img {
+  width: 100%;
+  border-radius: 10px;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  visibility: hidden;
+}
+
+.movie-title {
+  margin-top: 6px;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* PAGINAÇÃO */
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+.page-btn,
+.page-number {
+  background: #111;
+  border: 1px solid #222;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.page-btn:hover,
+.page-number:hover {
+  background: #1a1a1a;
+}
+
+.page-number.active {
+  background: #0d6efd;
+  border-color: #0d6efd;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.9);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-content {
+  width: 90%;
+  max-width: 1000px;
+  position: relative;
+}
+
+.modal iframe {
+  width: 100%;
+  height: 56vw;
+  max-height: 560px;
+  border-radius: 10px;
+  border: none;
+}
+
+.close {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  font-size: 30px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🎬 CINEMA EGITAO</div>
+  <div class="search-box">
+    <input type="text" id="search" placeholder="Pesquisar filme...">
+    <span>🔍</span>
+  </div>
+</header>
+
+<div class="container">
+<div class="grid" id="movieGrid">
+
+<!-- TODOS OS FILMES -->
+<div class="card" data-title="Chappie" onclick="openMovie('https://playerflixapi.com/filme/tt1823672')">
+  <img src="https://i.im.ge/2026/01/13/Gh97e6.Screenshot-20260112-213853-Chrome-1.md.jpeg" alt="Chappie">
+  <div class="movie-title">Chappie</div>
+</div>
+
+<div class="card" data-title="Velozes & Furiosos" onclick="openMovie('https://playerflixapi.com/filme/tt1905041')">
+  <img src="https://i.im.ge/2026/01/13/Gh0C3q.Screenshot-20260112-212616-Chrome-1.md.jpeg">
+  <div class="movie-title">Velozes & Furiosos</div>
+</div>
+
+<div class="card" data-title="A Era do Gelo: O Big Bang" onclick="openMovie('https://playerflixapi.com/filme/tt3416828')">
+  <img src="https://i.im.ge/2026/01/13/GhDpkW.Screenshot-20260112-204052-Chrome-1.md.jpeg">
+  <div class="movie-title">A Era do Gelo: O Big Bang</div>
+</div>
+
+<div class="card" data-title="Homem de Ferro" onclick="openMovie('https://playerflixapi.com/filme/tt0371746')">
+  <img src="https://i.im.ge/2026/01/13/GhLVSm.Screenshot-20260112-205154-Chrome-1.md.jpeg">
+  <div class="movie-title">Homem de Ferro</div>
+</div>
+
+<div class="card" data-title="O Touro Ferdinan..." onclick="openMovie('https://playerflixapi.com/filme/tt3411444')">
+  <img src="https://i.im.ge/2026/01/13/Ghm8pL.Screenshot-20260112-215820-Chrome-1.md.jpeg" alt="O Touro Ferdinan...">
+  <div class="movie-title">O Touro Ferdinan...</div>
+</div>
+
+<div class="card" data-title="A Saga Crepúscu..." onclick="openMovie('https://playerflixapi.com/filme/tt1259571')">
+  <img src="https://i.im.ge/2026/01/13/GhmZwx.Screenshot-20260112-220353-Chrome-1.md.jpeg" alt="A Saga Crepúscu...">
+  <div class="movie-title">A Saga Crepúscu...</div>
+</div>
+
+<div class="card" data-title="Pantera Negra" onclick="openMovie('https://playerflixapi.com/filme/tt1825683')">
+  <img src="https://i.im.ge/2026/01/13/Gh6gFG.Screenshot-20260112-223021-Chrome-1.md.jpeg" alt="Pantera Negra">
+  <div class="movie-title">Pantera Negra</div>
+</div>
+
+<div class="card" data-title="Crepúsculo" onclick="openMovie('https://playerflixapi.com/filme/tt1099212')">
+  <img src="https://i.im.ge/2026/01/13/Gh6hLY.Screenshot-20260112-222143-Chrome-1.md.jpeg" alt="Crepúsculo">
+  <div class="movie-title">Crepúsculo</div>
+</div>
+
+<div class="card" data-title="A Saga Crepúscu..." onclick="openMovie('https://playerflixapi.com/filme/tt1325004')">
+  <img src="https://i.im.ge/2026/01/13/Gh6sk9.Screenshot-20260112-221605-Chrome-1.md.jpeg" alt="A Saga Crepúscu...">
+  <div class="movie-title">A Saga Crepúscu...</div>
+</div>
+
+<div class="card" data-title="Pedro Coelho" onclick="openMovie('https://playerflixapi.com/filme/tt5117670')">
+  <img src="https://i.im.ge/2026/01/13/Gh6r8J.Screenshot-20260112-220930-Chrome-2.md.jpeg" alt="Pedro Coelho">
+  <div class="movie-title">Pedro Coelho</div>
+</div>
+
+<div class="card" data-title="O Segredo dos A..." onclick="openMovie('https://playerflixapi.com/filme/tt0414853')">
+  <img src="https://i.im.ge/2026/01/13/GhmgAc.Screenshot-20260112-214523-Chrome-2.md.jpeg" alt="O Segredo dos A...">
+  <div class="movie-title">O Segredo dos A...</div>
+</div>
+
+<div class="card" data-title="Capitão América" onclick="openMovie('https://playerflixapi.com/filme/tt1843866')">
+  <img src="https://i.im.ge/2026/01/13/GhheKS.Screenshot-20260112-205612-Chrome-1.md.jpeg">
+  <div class="movie-title">Capitão América</div>
+</div>
+
+<div class="card" data-title="Um Sonho de Liberdade" onclick="openMovie('https://playerflixapi.com/filme/tt0111161')">
+  <img src="https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg">
+  <div class="movie-title">Um Sonho de Liberdade</div>
+</div>
+
+<div class="card" data-title="Batman Begins" onclick="openMovie('https://playerflixapi.com/filme/tt0372784')">
+  <img src="https://image.tmdb.org/t/p/w500/1P3ZyEq02wcTMd3iE4ebtLvncvH.jpg">
+  <div class="movie-title">Batman Begins</div>
+</div>
+
+<div class="card" data-title="Rango" onclick="openMovie('https://playerflixapi.com/filme/tt1192628')">
+  <img src="https://i.im.ge/2026/01/13/GUvBAD.Screenshot-20260112-172148-Chrome-1-2.jpeg">
+  <div class="movie-title">Rango</div>
+</div>
+
+<div class="card" data-title="Cinquenta Tons de Liberdade" onclick="openMovie('https://playerflixapi.com/filme/tt4477536')">
+  <img src="https://i.im.ge/2026/01/13/GUJQwq.Screenshot-20260112-173401-Chrome-1.th.jpeg">
+  <div class="movie-title">Cinquenta Tons de Liberdade</div>
+</div>
+
+<div class="card" data-title="Harry Potter e o Prisioneiro de Azkaban" onclick="openMovie('https://playerflixapi.com/filme/tt0304141')">
+  <img src="https://i.im.ge/2026/01/13/GUBbV6.Screenshot-20260112-180132-Chrome-1.md.jpeg">
+  <div class="movie-title">Harry Potter e o Prisioneiro de Azkaban</div>
+</div>
+
+<div class="card" data-title="O Mistério do Convento 2: Caçadora de Almas" onclick="openMovie('https://playerflixapi.com/filme/tt10053426')">
+  <img src="https://i.im.ge/2026/01/13/GUegGX.Screenshot-20260112-182733-Chrome-1.md.jpeg">
+  <div class="movie-title">O Mistério do Convento 2: Caçadora de Almas</div>
+</div>
+
+<div class="card" data-title="Mara" onclick="openMovie('https://playerflixapi.com/filme/tt13616444')">
+  <img src="https://i.im.ge/2026/01/13/GhrODF.Screenshot-20260112-190147-Chrome-1.md.jpeg">
+  <div class="movie-title">Mara</div>
+</div>
+
+<div class="card" data-title="Mudança Mortal" onclick="openMovie('https://playerflixapi.com/filme/tt10691162')">
+  <img src="https://i.im.ge/2026/01/13/GhvJxm.Screenshot-20260113-021436-Chrome-1.md.jpeg" alt="Mudança Mortal">
+  <div class="movie-title">Mudança Mortal</div>
+</div>
+
+<div class="card" data-title="Harry Potter e as ..." onclick="openMovie('https://playerflixapi.com/filme/tt1201607')">
+  <img src="https://i.im.ge/2026/01/13/GhvBdW.Screenshot-20260113-022602-Chrome-1.md.jpeg" alt="Harry Potter e as ...">
+  <div class="movie-title">Harry Potter e as ...</div>
+</div>
+
+<div class="card" data-title="Harry Potter e a C..." onclick="openMovie('https://playerflixapi.com/filme/tt0295297')">
+  <img src="https://i.im.ge/2026/01/13/GhvGP0.Screenshot-20260113-023109-Chrome-1.md.jpeg" alt="Harry Potter e a C...">
+  <div class="movie-title">Harry Potter e a C...</div>
+</div>
+
+<div class="card" data-title="Tá Chovendo Hambúrguer" onclick="openMovie('https://playerflixapi.com/filme/tt0844471')">
+  <img src="https://i.im.ge/2026/01/13/Gh49gp.Screenshot-20260113-024024-Chrome-1.md.jpeg" alt="Tá Chovendo Hambúrguer">
+  <div class="movie-title">Tá Chovendo Hambúrguer</div>
+</div>
+
+<div class="card" data-title="Natal Sangrento" onclick="openMovie('https://playerflixapi.com/filme/tt34508974')">
+  <img src="https://i.im.ge/2026/01/13/Ghu6t9.Screenshot-20260112-191459-Chrome-1.md.jpeg">
+  <div class="movie-title">Natal Sangrento</div>
+</div>
+
+<div class="card" data-title="Harry Potter" onclick="openMovie('https://playerflixapi.com/filme/tt0417741')">
+  <img src="https://i.im.ge/2026/01/13/GhGFXF.Screenshot-20260113-024923-Chrome-1.md.jpeg" alt="Harry Potter">
+  <div class="movie-title">Harry Potter</div>
+</div>
+
+<div class="card" data-title="Harry Potter" onclick="openMovie('https://playerflixapi.com/filme/tt0926084')">
+  <img src="https://i.im.ge/2026/01/13/GhGDwD.Screenshot-20260113-025153-Chrome-1.md.jpeg" alt="Harry Potter">
+  <div class="movie-title">Harry Potter</div>
+</div>
+
+<div class="card" data-title="Panama" onclick="openMovie('https://playerflixapi.com/filme/tt2933004')">
+  <img src="https://i.im.ge/2026/01/13/Ghuyjh.Screenshot-20260112-192326-Chrome-1.md.jpeg">
+  <div class="movie-title">Panama</div>
+</div>
+
+<div class="card" data-title="A Presa" onclick="openMovie('https://playerflixapi.com/filme/tt3709442')">
+  <img src="https://i.im.ge/2026/01/13/GhOq6G.Screenshot-20260112-193733-Chrome-1-1.md.jpeg">
+  <div class="movie-title">A Presa</div>
+</div>
+
+<div class="card" data-title="Madulas" onclick="openMovie('https://playerflixapi.com/filme/tt38907021')">
+  <img src="https://i.im.ge/2026/01/13/GhSsVp.Screenshot-20260112-194915-Chrome-1.md.jpeg">
+  <div class="movie-title">Madulas</div>
+</div>
+
+<div class="card" data-title="O Rei do Leão II: O Reino de Simba" onclick="openMovie('https://playerflixapi.com/filme/tt0120131')">
+  <img src="https://i.im.ge/2026/01/14/G0LkrY.Screenshot-20260113-160611-Chrome-1.md.jpeg" alt="O Rei do Leão II: O Reino de Simba">
+  <div class="movie-title">O Rei do Leão II: O re...</div>
+</div>
+
+<div class="card" data-title="Tá Chovendo Hambúrguer 2" onclick="openMovie('https://playerflixapi.com/filme/tt1985966')">
+  <img src="https://i.im.ge/2026/01/14/G0UIQ6.Screenshot-20260113-160941-Chrome-1.md.jpeg" alt="Tá Chovendo Hambúrguer 2">
+  <div class="movie-title">Tá Chovendo Hambúrguer 2</div>
+</div>
+
+<div class="card" data-title="Madagascar 3: Os Procurados" onclick="openMovie('https://playerflixapi.com/filme/tt1277953')">
+  <img src="https://i.im.ge/2026/01/14/G0U5P8.Screenshot-20260113-161431-Chrome-1.md.jpeg" alt="Madagascar 3">
+  <div class="movie-title">Madagascar 3</div>
+</div>
+
+<div class="card" data-title="Festa da Salsicha" onclick="openMovie('https://playerflixapi.com/filme/tt1700841')">
+  <img src="https://i.im.ge/2026/01/14/G0UWUT.Screenshot-20260113-161943-Chrome-1.md.jpeg" alt="Festa da Salsicha">
+  <div class="movie-title">Festa da Salsicha</div>
+</div>
+
+<div class="card" data-title="A Nova Onda do Imperador" onclick="openMovie('https://playerflixapi.com/filme/tt0120917')">
+  <img src="https://i.im.ge/2026/01/14/G0UBU6.Screenshot-20260113-162431-Chrome-1.md.jpeg" alt="A Nova Onda do Imperador">
+  <div class="movie-title">A Nova Onda do I...</div>
+</div>
+
+<div class="card" data-title="Chão de Briga" onclick="openMovie('https://playerflixapi.com/filme/tt0342258')">
+  <img src="https://i.im.ge/2026/01/14/G0hoz8.Screenshot-20260113-162819-Chrome-1-1.md.jpeg" alt="Chão de Briga">
+  <div class="movie-title">Chão de Briga</div>
+</div>
+
+<div class="card" data-title="O Senhor dos Anéis: As Duas Torres" onclick="openMovie('https://playerflixapi.com/filme/tt0167261')">
+  <img src="https://i.im.ge/2026/01/14/G0h2YC.Screenshot-20260113-163048-Chrome-1.md.jpeg" alt="O Senhor dos Anéis: As Duas Torres">
+  <div class="movie-title">O Senhor dos Anéis</div>
+</div>
+
+<div class="card" data-title="Cinderela" onclick="openMovie('https://playerflixapi.com/filme/tt1661199')">
+  <img src="https://i.im.ge/2026/01/14/G0iySP.Screenshot-20260113-164231-Chrome-1.md.jpeg" alt="Cinderela">
+  <div class="movie-title">Cinderela</div>
+</div>
+
+<div class="card" data-title="Toy Story: Um Mundo de Aventuras" onclick="openMovie('https://playerflixapi.com/filme/tt0114709')">
+  <img src="https://i.im.ge/2026/01/14/G0iKNx.Screenshot-20260113-164640-Chrome-1.md.jpeg" alt="Toy Story: Um Mundo de Aventuras">
+  <div class="movie-title">Toy Story: um mu...</div>
+</div>
+
+<div class="card" data-title="Thor: Amor e Trovão" onclick="openMovie('https://playerflixapi.com/filme/tt10648342')">
+  <img src="https://i.im.ge/2026/01/14/G0iVfa.Screenshot-20260113-164908-Chrome-1.md.jpeg" alt="Thor: Amor e Trovão">
+  <div class="movie-title">Thor: amor e Trov...</div>
+</div>
+
+<div class="card" data-title="Procurando Dory" onclick="openMovie('https://playerflixapi.com/filme/tt2277860')">
+  <img src="https://i.im.ge/2026/01/14/G00X8Y.Screenshot-20260113-165525-Chrome-1.md.jpeg" alt="Procurando Dory">
+  <div class="movie-title">Procurando Dory</div>
+</div>
+
+<div class="card" data-title="Deuses do Egito" onclick="openMovie('https://playerflixapi.com/filme/tt2404233')">
+  <img src="https://i.im.ge/2026/01/14/G00rQD.Screenshot-20260113-165950-Chrome-1.md.jpeg" alt="Deuses do Egito">
+  <div class="movie-title">Deuses do Egito</div>
+</div>
+
+<div class="card" data-title="Hércules" onclick="openMovie('https://playerflixapi.com/filme/tt1267297')">
+  <img src="https://i.im.ge/2026/01/14/G007Rr.Screenshot-20260113-170408-Chrome-1.md.jpeg" alt="Hércules">
+  <div class="movie-title">Hércules</div>
+</div>
+
+<div class="card" data-title="A Chegada" onclick="openMovie('https://playerflixapi.com/filme/tt2543164')">
+  <img src="https://i.im.ge/2026/01/14/G00JWm.Screenshot-20260113-170744-Chrome-1.md.jpeg" alt="A Chegada">
+  <div class="movie-title">A Chegada</div>
+</div>
+
+<div class="card" data-title="Gotham City 1889" onclick="openMovie('https://playerflixapi.com/filme/tt7167630')">
+  <img src="https://i.im.ge/2026/01/14/G09TeD.Screenshot-20260113-171103-Chrome-1.md.jpeg" alt="Gotham City 1889">
+  <div class="movie-title">Gotham City 188...</div>
+</div>
+
+<div class="card" data-title="Pica-Pau: O Filme" onclick="openMovie('https://playerflixapi.com/filme/tt2114504')">
+  <img src="https://i.im.ge/2026/01/14/G0990J.Screenshot-20260113-171502-Chrome-1.md.jpeg" alt="Pica-Pau: O Filme">
+  <div class="movie-title">Pica-pau: o filme</div>
+</div>
+
+<div class="card" data-title="O Inferno de Gabriel" onclick="openMovie('https://playerflixapi.com/filme/tt13535454')">
+  <img src="https://i.im.ge/2026/01/14/G09wMS.Screenshot-20260113-171814-Chrome-1.md.jpeg" alt="O Inferno de Gabriel">
+  <div class="movie-title">O Inferno de Gab...</div>
+</div>
+
+<div class="card" data-title="Miraculous World" onclick="openMovie('https://playerflixapi.com/filme/tt12816634')">
+  <img src="https://i.im.ge/2026/01/14/G0j0qC.Screenshot-20260113-172334-Chrome-1.md.jpeg" alt="Miraculous World">
+  <div class="movie-title">Miraculous World...</div>
+</div>
+
+<div class="card" data-title="Star Wars: O Despertar da Força" onclick="openMovie('https://playerflixapi.com/filme/tt2488496')">
+  <img src="https://i.im.ge/2026/01/14/G0IAo4.Screenshot-20260113-160147-Chrome-1.md.jpeg" alt="Star Wars: O Despertar da Força">
+  <div class="movie-title">Star Wars: o des...</div>
+</div>
+
+<div class="card" data-title="A Nuvem" onclick="openMovie('https://playerflixapi.com/filme/tt10675724')">
+  <img src="https://i.im.ge/2026/01/14/G0cKGF.Screenshot-20260113-182616-Chrome-1.md.jpeg" alt="A Nuvem">
+  <div class="movie-title">A Nuvem</div>
+</div>
+
+<div class="card" data-title="Homem de Ferro 2" onclick="openMovie('https://playerflixapi.com/filme/tt1228705')">
+  <img src="https://i.im.ge/2026/01/14/G0gLKJ.Screenshot-20260113-183304-Chrome-1.md.jpeg" alt="Homem de Ferro 2">
+  <div class="movie-title">Homem de Ferro 2</div>
+</div>
+
+<div class="card" data-title="Por Água Abaixo" onclick="openMovie('https://playerflixapi.com/filme/tt0424095')">
+  <img src="https://i.im.ge/2026/01/14/G08gLz.Screenshot-20260113-183839-Chrome-1.md.jpeg" alt="Por Água Abaixo">
+  <div class="movie-title">Por Água Abaixo</div>
+</div>
+
+<div class="card" data-title="PLOEY: Você Nunca Voará Sozinho" onclick="openMovie('https://playerflixapi.com/filme/tt2766104')">
+  <img src="https://i.im.ge/2026/01/14/G0RIoy.Screenshot-20260113-184257-Chrome-1.md.jpeg" alt="PLOEY: Você Nunca Voará Sozinho">
+  <div class="movie-title">PLOEY: você Nun...</div>
+</div>
+
+<div class="card" data-title="O Garoto-Formiga" onclick="openMovie('https://playerflixapi.com/filme/tt4963830')">
+  <img src="https://i.im.ge/2026/01/14/G0RhB6.Screenshot-20260113-184812-Chrome-1.md.jpeg" alt="O Garoto-Formiga">
+  <div class="movie-title">O Garoto-Formig...</div>
+</div>
+
+<div class="card" data-title="A Jornada de Vivo" onclick="openMovie('https://playerflixapi.com/filme/tt6338498')">
+  <img src="https://i.im.ge/2026/01/14/G0R5yK.Screenshot-20260113-185201-Chrome-1.md.jpeg" alt="A Jornada de Vivo">
+  <div class="movie-title">A Jornada de Vivo</div>
+</div>
+
+<div class="card" data-title="Jumper" onclick="openMovie('https://playerflixapi.com/filme/tt0489099')">
+  <img src="https://i.im.ge/2026/01/14/G0Rm1X.Screenshot-20260113-185619-Chrome-1.md.jpeg" alt="Jumper">
+  <div class="movie-title">Jumper</div>
+</div>
+
+<div class="card" data-title="Bem-vindo à Selva" onclick="openMovie('https://playerflixapi.com/filme/tt2193265')">
+  <img src="https://i.im.ge/2026/01/14/G0RKG0.Screenshot-20260113-190132-Chrome-1.md.jpeg" alt="Bem-vindo à Selva">
+  <div class="movie-title">Bem-vindo à Sel...</div>
+</div>
+
+<div class="card" data-title="Operação Zodíaco" onclick="openMovie('https://playerflixapi.com/filme/tt1424310')">
+  <img src="https://i.im.ge/2026/01/14/G0ZoQr.Screenshot-20260113-190607-Chrome-1.md.jpeg" alt="Operação Zodíaco">
+  <div class="movie-title">Operação Zodiaco</div>
+</div>
+
+<div class="card" data-title="Vem Brincar" onclick="openMovie('https://playerflixapi.com/filme/tt8004664')">
+  <img src="https://i.im.ge/2026/01/14/G0Z998.Screenshot-20260113-190932-Chrome-1.md.jpeg" alt="Vem Brincar">
+  <div class="movie-title">Vem Brincar</div>
+</div>
+
+<div class="card" data-title="Mulheres Perigosas" onclick="openMovie('https://playerflixapi.com/filme/tt4147210')">
+  <img src="https://i.im.ge/2026/01/14/G0KZcM.Screenshot-20260113-192416-Chrome-1.md.jpeg" alt="Mulheres Perigosas">
+  <div class="movie-title">Mulheres Perigos...</div>
+</div>
+
+<div class="card" data-title="Bob Esponja O LN" onclick="openMovie('https://playerflixapi.com/filme/tt4823776')">
+  <img src="https://i.im.ge/2026/01/14/G0Kvwp.Screenshot-20260113-192905-Chrome-1.md.jpeg" alt="Bob Esponja O LN">
+  <div class="movie-title">Bob Esponja O ln...</div>
+</div>
+
+<div class="card" data-title="Como Não Perder" onclick="openMovie('https://playerflixapi.com/filme/tt2229499')">
+  <img src="https://i.im.ge/2026/01/14/G0VsCz.Screenshot-20260113-193424-Chrome-1.md.jpeg" alt="Como Não Perder">
+  <div class="movie-title">Como Não Perde...</div>
+</div>
+
+<div class="card" data-title="Viagem Maldita" onclick="openMovie('https://playerflixapi.com/filme/tt0800069')">
+  <img src="https://i.im.ge/2026/01/14/G0km1C.Screenshot-20260113-194307-Chrome-1.md.jpeg" alt="Viagem Maldita">
+  <div class="movie-title">Viagem Maldita...</div>
+</div>
+
+<div class="card" data-title="Uma Aventura Se" onclick="openMovie('https://playerflixapi.com/filme/tt14804080')">
+  <img src="https://i.im.ge/2026/01/14/G0kwwq.Screenshot-20260113-194800-Chrome-1.md.jpeg" alt="Uma Aventura Se">
+  <div class="movie-title">Uma Aventura Se...</div>
+</div>
+
+<div class="card" data-title="Cinderela" onclick="openMovie('https://playerflixapi.com/filme/tt10155932')">
+  <img src="https://i.im.ge/2026/01/14/G0kPXP.Screenshot-20260113-195249-Chrome-1.md.jpeg" alt="Cinderela">
+  <div class="movie-title">Cinderela</div>
+</div>
+
+<div class="card" data-title="Espantalho" onclick="openMovie('https://playerflixapi.com/filme/tt1504403')">
+  <img src="https://i.im.ge/2026/01/14/G0kxAW.Screenshot-20260113-195658-Chrome-1.md.jpeg" alt="Espantalho">
+  <div class="movie-title">Espantalho</div>
+</div>
+
+<div class="card" data-title="After: Depois do" onclick="openMovie('https://playerflixapi.com/filme/tt13069986')">
+  <img src="https://i.im.ge/2026/01/14/G0k3p0.Screenshot-20260113-200005-Chrome-1-1.md.jpeg" alt="After: Depois do">
+  <div class="movie-title">After: Depois do...</div>
+</div>
+
+<div class="card" data-title="Vovó...zona 3 Ta" onclick="openMovie('https://playerflixapi.com/filme/tt1464174')">
+  <img src="https://i.im.ge/2026/01/14/G0kb2T.Screenshot-20260113-200623-Chrome-1.md.jpeg" alt="Vovó...zona 3 Ta">
+  <div class="movie-title">Vovó...zona 3 Ta...</div>
+</div>
+
+<div class="card" data-title="Toy Story 2" onclick="openMovie('https://playerflixapi.com/filme/tt0120363')">
+  <img src="https://i.im.ge/2026/01/14/G0kgKL.Screenshot-20260113-201701-Chrome-1.md.jpeg" alt="Toy Story 2">
+  <div class="movie-title">Toy Story 2</div>
+</div>
+
+<div class="card" data-title="Shrek Para Semp" onclick="openMovie('https://playerflixapi.com/filme/tt0892791')">
+  <img src="https://i.im.ge/2026/01/14/G0kcwc.Screenshot-20260113-201038-Chrome-2.md.jpeg" alt="Shrek Para Semp">
+  <div class="movie-title">Shrek Para Semp...</div>
+</div>
+
+<div class="card" data-title="Desce?" onclick="openMovie('https://playerflixapi.com/filme/tt9061402')">
+  <img src="https://i.im.ge/2026/01/14/G0KRX8.Screenshot-20260113-191547-Chrome-1.md.jpeg" alt="Desce?">
+  <div class="movie-title">Desce?</div>
+</div>
+
+<div class="card" data-title="Corrida Mortal 2" onclick="openMovie('https://playerflixapi.com/filme/tt1500491')">
+  <img src="https://i.im.ge/2026/01/14/G0I5B9.Screenshot-20260113-155805-Chrome-1.md.jpeg" alt="Corrida Mortal 2">
+  <div class="movie-title">Corrida Mortal 2</div>
+</div>
+
+<div class="card" data-title="Mamasan" onclick="openMovie('https://playerflixapi.com/filme/tt38608640')">
+  <img src="https://i.im.ge/2026/01/13/Ghdkha.Screenshot-20260112-195617-Chrome-1.md.jpeg">
+  <div class="movie-title">Mamasan</div>
+</div>
+
+</div>
+
+<!-- PAGINAÇÃO -->
+<div class="pagination" id="pagination">
+  <button class="page-btn" id="prev">‹ Anterior</button>
+  <button class="page-btn" id="next">Próxima ›</button>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <div class="close" onclick="closeMovie()">✖</div>
+    <iframe id="player" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+// Pesquisa
+const cards = document.querySelectorAll('.card');
+const search = document.getElementById('search');
+
+search.addEventListener('keyup', () => {
+  const v = search.value.toLowerCase();
+  cards.forEach(c => {
+    c.style.display = c.dataset.title.toLowerCase().includes(v) ? 'block' : 'none';
+  });
+});
+
+// Modal
+const modal = document.getElementById('modal');
+const player = document.getElementById('player');
+
+function openMovie(link){
+  modal.style.display = 'flex';
+  player.src = link;
+}
+
+function closeMovie(){
+  modal.style.display = 'none';
+  player.src = '';
+}
+
+modal.onclick = e => e.target === modal && closeMovie();
+
+// Pré-carregar imagens
+const cardImages = document.querySelectorAll('.card img');
+cardImages.forEach(img => {
+  const tempImg = new Image();
+  tempImg.src = img.src;
+  tempImg.onload = () => { img.style.visibility = 'visible'; };
+});
+
+// PAGINAÇÃO
+const perPage = 35;
+let currentPage = 1;
+const paginationContainer = document.getElementById('pagination');
+const totalPages = Math.ceil(cards.length / perPage);
+
+function showPage(page){
+  currentPage = page;
+  const start = (page - 1) * perPage;
+  const end = start + perPage;
+  cards.forEach((c, i) => c.style.display = i >= start && i < end ? 'block' : 'none');
+  renderPagination();
+}
+
+function renderPagination() {
+  document.querySelectorAll('.page-number').forEach(n => n.remove());
+  const visiblePages = [];
+  for(let i=1; i<=totalPages; i++){
+    if(i <= 5 || i === totalPages || (i >= currentPage-2 && i <= currentPage+2)){
+      visiblePages.push(i);
+    } else if(visiblePages[visiblePages.length-1] !== '...'){
+      visiblePages.push('...');
+    }
+  }
+  visiblePages.forEach(p => {
+    if(p === '...'){
+      const span = document.createElement('span');
+      span.textContent = '...';
+      span.style.padding = '10px 18px';
+      paginationContainer.insertBefore(span, document.getElementById('next'));
+    } else {
+      const btn = document.createElement('button');
+      btn.className = 'page-number';
+      if(p === currentPage) btn.classList.add('active');
+      btn.textContent = p;
+      btn.dataset.page = p;
+      btn.onclick = () => showPage(p);
+      paginationContainer.insertBefore(btn, document.getElementById('next'));
+    }
+  });
+}
+
+document.getElementById('prev').onclick = () => currentPage > 1 && showPage(currentPage-1);
+document.getElementById('next').onclick = () => currentPage < totalPages && showPage(currentPage+1);
+
+// Página inicial
+showPage(1);
+</script>
+
+</body>
+</html>
